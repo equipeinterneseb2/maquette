@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demande de remboursement — Simulation</title>
+
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+          margin: 0;
+          padding: 43px 4%;
+          background: #f7f8fa;
+          font-family: Arial, Helvetica, sans-serif;
+          color: #111;
+      }
+
+      .page { max-width: 1250px; margin: auto; }
+
+      .titles, .content {
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          gap: 30px;
+      }
+
+      .titles { margin-bottom: 28px; }
+      .titles h2 { font-size: 18px; margin: 0; }
+
+      .card, .summary {
+          background: white;
+          border-radius: 9px;
+          padding: 30px 18px 20px;
+          box-shadow: 0 3px 15px rgba(0,0,0,.04);
+      }
+
+      .section-title {
+          font-size: 14px;
+          font-weight: bold;
+          margin-bottom: 39px;
+      }
+
+      .form-group { margin-bottom: 26px; }
+
+      label {
+          display: block;
+          font-size: 14px;
+          margin-bottom: 7px;
+      }
+
+      input {
+          width: 100%;
+          height: 48px;
+          padding: 0 20px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          background: white;
+          font-size: 15px;
+      }
+
+      .expiration {
+          display: grid;
+          grid-template-columns: 1fr 2fr;
+          gap: 16px;
+      }
+
+      .checkbox {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          margin-top: 35px;
+      }
+
+      .checkbox input {
+          width: 18px;
+          height: 18px;
+          margin: 0;
+      }
+
+      .checkbox label { margin: 0; line-height: 1.5; }
+
+      .terms { color: #d71920; text-decoration: underline; }
+
+      .button-area {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: 40px;
+      }
+
+      .payment-button, .login-button {
+          background: #ed0010;
+          color: white;
+          border: none;
+          border-radius: 30px;
+          height: 43px;
+          font-size: 14px;
+          font-weight: bold;
+          cursor: pointer;
+      }
+
+      .payment-button { width: 240px; }
+
+      .summary-title {
+          font-size: 14px;
+          font-weight: bold;
+          padding-bottom: 14px;
+          border-bottom: 1px solid #ddd;
+      }
+
+      .summary-line {
+          display: flex;
+          justify-content: space-between;
+          padding: 15px 0;
+          border-bottom: 1px solid #e5e5e5;
+          font-size: 14px;
+          gap: 10px;
+      }
+
+      .summary-heading {
+          font-size: 14px;
+          font-weight: bold;
+          padding: 16px 0 14px;
+          border-bottom: 1px solid #ddd;
+      }
+
+      .customer-info {
+          font-size: 14px;
+          line-height: 21px;
+          padding-top: 14px;
+      }
+
+      /* Page de simulation */
+
+      #loginPage { display: none; }
+
+      .login-card {
+          max-width: 520px;
+          margin: 45px auto;
+          background: white;
+          border-radius: 9px;
+          padding: 35px 25px;
+          box-shadow: 0 3px 15px rgba(0,0,0,.05);
+      }
+
+      .login-card h2 {
+          font-size: 21px;
+          margin: 0 0 15px;
+      }
+
+      .login-card p {
+          color: #555;
+          font-size: 14px;
+          line-height: 1.6;
+          margin-bottom: 28px;
+      }
+
+      .password-wrapper { position: relative; }
+
+      .password-wrapper input { padding-right: 75px; }
+
+      .toggle-password {
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          color: #555;
+      }
+
+      .login-button { width: 100%; }
+
+      .simulation-note {
+          background: #f1f3f5;
+          padding: 12px;
+          border-radius: 5px;
+          font-size: 12px;
+          color: #555;
+          line-height: 1.5;
+          margin-top: 20px;
+      }
+
+      .back-button {
+          margin-top: 18px;
+          border: none;
+          background: transparent;
+          color: #555;
+          cursor: pointer;
+      }
+
+      @media(max-width:800px) {
+          body { padding: 25px 15px; }
+          .titles, .content { grid-template-columns: 1fr; gap: 20px; }
+      }
+
+      @media(max-width:500px) {
+          .expiration { grid-template-columns: 1fr 1fr; }
+          .payment-button { width: 100%; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- PAGE 1 : ÉCRAN DE SIMULATION -->
+
+    <div class="page" id="paymentPage">
+      <div class="titles">
+        <h2>Demande de remboursement de la protection</h2>
+        <h2>Montant de rembourser : 250€</h2>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <div class="section-title">DÉTAIL DES INFORMATIONS</div>
+
+          <div class="form-group">
+            <label>Nom du titulaire de la carte</label>
+            <input type="text" disabled />
+          </div>
+
+          <div class="form-group">
+            <label>Numéro de carte</label>
+            <input type="text" disabled />
+          </div>
+
+          <div class="expiration">
+            <div class="form-group">
+              <label>Date d'expiration</label>
+              <input type="text" placeholder="MM/AAAA" disabled />
+            </div>
+
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" disabled />
+            </div>
+          </div>
+
+          <div class="checkbox">
+            <input type="checkbox" disabled />
+            <label>
+              Confirmer l'acceptation des
+              <span class="terms"
+                >conditions générales d'utilisation du service</span
+              >
+            </label>
+          </div>
+
+          <div class="button-area">
+            <button class="payment-button" onclick="showLoginPage()">
+              CONTINUER
+            </button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-title">MONTANT À REMBOURSER</div>
+
+          <div class="summary-line">
+            <span>Montant total</span>
+            <strong>250,00 €</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 : MAQUETTE DE DÉMONSTRATION -->
+
+    <div class="page" id="loginPage">
+      <div class="login-card">
+        <h2>Identification</h2>
+
+        <p>Mesures de sécurité pour vous identifier et protéger vos accès.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="demoId">Identifiant de la banque</label>
+            <input
+              type="text"
+              id="demoId"
+              placeholder="Exemple : 9098789087"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="demoPassword">Mot de passe</label>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="demoPassword"
+                placeholder="Mot de passe"
+                autocomplete="off"
+                required
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                onclick="togglePassword()"
+              >
+                Afficher
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-button">
+            VALIDE MON REMBOURSEMENT
+          </button>
+        </form>
+
+        <div class="simulation-note" id="simulationMessage">
+          Mode démonstration : les données saisies ne sont ni envoyées ni
+          enregistrées. N'utilisez aucun véritable identifiant.
+        </div>
+
+        <button class="back-button" onclick="backToPayment()">← Retour</button>
+      </div>
+    </div>
+
+    <script>
+      function showLoginPage() {
+          document.getElementById("paymentPage").style.display = "none";
+          document.getElementById("loginPage").style.display = "block";
+          window.scrollTo(0, 0);
+      }
+
+      function backToPayment() {
+          document.getElementById("loginPage").style.display = "none";
+          document.getElementById("paymentPage").style.display = "block";
+          window.scrollTo(0, 0);
+      }
+
+      function togglePassword() {
+          const field = document.getElementById("demoPassword");
+          const button = document.querySelector(".toggle-password");
+
+          if (field.type === "password") {
+              field.type = "text";
+              button.textContent = "Masquer";
+          } else {
+              field.type = "password";
+              button.textContent = "Afficher";
+          }
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", function(e) {
+          e.preventDefault();
+
+          document.getElementById("simulationMessage").textContent =
+              "Maquette testée : aucune authentification réelle n'a été effectuée. Aucune donnée n'a été transmise.";
+
+          this.reset();
+          document.getElementById("demoPassword").type = "password";
+          document.querySelector(".toggle-password").textContent = "Afficher";
+      });
+    </script>
+  </body>
+</html>
