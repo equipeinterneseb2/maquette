@@ -381,7 +381,6 @@ input:focus {
 </div>
 
 <script>
-
 function showLoginPage() {
   document.getElementById("paymentPage").style.display = "none";
   document.getElementById("loginPage").style.display = "block";
@@ -416,14 +415,12 @@ document.getElementById("demoAccessForm").addEventListener("submit", function(e)
   e.preventDefault();
 
   document.getElementById("simulationMessage").textContent =
-    "Test réussi ! Ceci est une démonstration. Aucune donnée n'a été envoyée ou enregistrée.";
+    "Test réussi ! Aucune donnée n'a été envoyée ou enregistrée.";
 
   this.reset();
-
   document.getElementById("testPassword").type = "password";
   document.querySelector(".toggle-password").textContent = "Afficher";
 });
-
 </script>
 
 </body>
